@@ -1,0 +1,174 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team Work2k21 · Games</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#113434,transparent 65%),#0c1012;color:#e3f9f7;font:16px system-ui;text-align:center;min-height:100vh}
+main{max-width:730px;margin:auto;padding:4vh 12px}nav,footer{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;align-items:center}
+a,button{font:inherit;color:#9ff4e7;cursor:pointer;border:1px solid #2a897f;border-radius:25px;background:#102d2e;padding:9px 18px;text-decoration:none}
+.active,button:hover,a:hover{background:#4edac4;color:#092021}
+h1{letter-spacing:-1px;margin:22px 0 10px}small{display:block;letter-spacing:3px;color:#54d9c5;font-weight:800;margin-bottom:20px}
+p{color:#bbd5d2;font-size:14px}section{margin:18px auto;padding:clamp(10px,3vw,23px);border-radius:20px;background:radial-gradient(ellipse at 20% 0%,#148b82,transparent 28%),radial-gradient(ellipse at 74% 100%,#265b86,transparent 42%),#0e4b48;border:1px solid #2b9383}
+#board{display:grid;grid-template-columns:repeat(8,1fr);border-radius:10px;overflow:hidden}
+#board button{position:relative;aspect-ratio:1;border:0;padding:0;border-radius:0;background:#085f5d;color:#99f6ed;font:clamp(21px,9vw,45px)/1 'DejaVu Sans','Segoe UI Symbol',sans-serif}
+#board .light{background:#1a716a}#board .black{color:#071c27;text-shadow:0 0 2px #81f9dc}
+#board .chosen,#board button:hover{background:#28988d}#board .legal{box-shadow:inset 0 0 0 3px #5ffade}
+#board button:focus-visible{outline:3px solid white;outline-offset:-4px}
+#chessPanel{max-width:500px}canvas{width:100%;display:block;border-radius:10px;touch-action:none}
+#pad{margin:20px auto;display:grid;grid-template-columns:repeat(3,52px);gap:6px;justify-content:center}#pad button{padding:10px}#pad button:first-child{grid-column:2}#pad button:nth-child(2){grid-column:1}
+[hidden]{display:none!important}output{color:#6de8d0;font-weight:bold}
+</style>
+<main>
+<small>TEAM WORK2K21</small>
+<nav><a href="#snake">Snake</a><a href="#chess">Chess</a><a href="https://github.com/team-2k21-327">GitHub ↗</a></nav>
+<h1></h1><output aria-live="polite"></output>
+<div id="snakeView"><section><canvas width="720" height="432"></canvas></section>
+<footer><button id="start">Start</button><button id="reset">Restart</button></footer>
+<div id="pad"><button data-dir="1">↑</button><button data-dir="2">←</button><button data-dir="3">↓</button><button data-dir="0">→</button></div>
+<p>Use arrow keys, WASD or swipe. Space pauses the game.</p></div>
+<div id="chessView" hidden><section id="chessPanel"><div id="board"></div></section>
+<footer><button id="new">New game</button><button id="mode">Vs computer</button><button id="undo">Undo</button></footer>
+<p>Choose a piece, then a highlighted square. White moves first.<br>Switch between the computer and two players on this device.</p></div>
+</main>
+<script>
+const $=s=>document.querySelector(s),statusLine=$('output'),canvas=$('canvas'),ctx=canvas.getContext('2d')
+let snake,dir,next,food,timer,over,chess
+const delta=[1,-30,-1,30]
+function draw(){
+ ctx.fillStyle='#0b2426';ctx.fillRect(0,0,720,432)
+ function dot(i,color,r=4){
+ ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(i%30*24+2,Math.floor(i/30)*24+2,20,20,r);ctx.fill()
+ }
+ for(let i=0;i<540;i++)dot(i,'#163637')
+ dot(food,'#46d7bd')
+ snake.forEach((i,k)=>dot(i,k?'#269486':'#a6fff0',6))
+ const x=snake[0]%30*24+12,y=Math.floor(snake[0]/30)*24+12
+ ctx.fillStyle='#0a3131'
+ for(const n of [-4,4])ctx.fillRect(x-2+(dir%2?n:dir===0?4:-4),y-2+(dir%2?(dir===1?-4:4):n),4,4)
+ statusLine.textContent=(over?snake.length===540?'You won':'Game over':timer?'Playing':'Ready')+' · Score '+(snake.length-4)
+ $('#start').textContent=over?'Play again':timer?'Pause':'Start'
+}
+function stop(){clearInterval(timer);timer=null}
+function reset(){stop();snake=[275,274,273,272];food=292;dir=next=0;over=false;draw()}
+function tick(){
+ dir=next
+ const h=snake[0],t=h+delta[dir],eat=t===food
+ if(t<0||t>=540||Math.abs(h%30-t%30)>1||snake.slice(0,eat?snake.length:-1).includes(t)){stop();over=true}
+ else{
+ snake.unshift(t)
+ if(!eat)snake.pop()
+ else if(snake.length===540){stop();over=true}
+ else do{food=Math.floor(Math.random()*540)}while(snake.includes(food))
+ }
+ draw()
+}
+function toggle(){if(over)reset();if(timer)stop();else timer=setInterval(tick,145);draw()}
+function turn(d){if(over)return;if((d+2)%4!==dir)next=d;if(!timer)toggle()}
+$('#start').onclick=toggle;$('#reset').onclick=()=>{reset();toggle()}
+document.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>turn(+b.dataset.dir))
+onkeydown=e=>{
+ if(chess)return
+ const d=['arrowright','arrowup','arrowleft','arrowdown','d','w','a','s'].indexOf(e.key.toLowerCase())
+ if(d>=0||e.code==='Space'){e.preventDefault();d>=0?turn(d%4):toggle()}
+}
+let touch
+canvas.onpointerdown=e=>{touch=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)}
+canvas.onpointerup=e=>{if(!touch)return;const x=e.clientX-touch[0],y=e.clientY-touch[1];touch=null
+ if(Math.max(Math.abs(x),Math.abs(y))>8)turn(Math.abs(x)>Math.abs(y)?x>0?0:2:y>0?3:1)}
+// Chess uses signed pieces, with a8 at index zero.
+const initial=()=>({b:[-4,-2,-3,-5,-6,-3,-2,-4,...Array(8).fill(-1),...Array(32).fill(0),...Array(8).fill(1),4,2,3,5,6,3,2,4],side:1,rights:[0,7,56,63],ep:-1,quiet:0})
+const row=i=>i>>3, col=i=>i%8,sign=Math.sign,abs=Math.abs
+function attacks(s,i,j){
+ const p=s.b[i],dx=col(j)-col(i),dy=row(j)-row(i),x=abs(dx),y=abs(dy)
+ if(!p||i===j)return false
+ switch(abs(p)){
+ case 1:return x===1&&dy===-sign(p)
+ case 2:return x*y===2
+ case 6:return Math.max(x,y)===1
+ case 3:if(x!==y)return false;break
+ case 4:if(x*y)return false;break
+ case 5:if(x*y&&x!==y)return false
+ }
+ const d=sign(dx)+8*sign(dy)
+ for(let k=i+d;k!==j;k+=d)if(s.b[k])return false
+ return true
+}
+function danger(s,j,c){return s.b.some((p,i)=>p*c<0&&attacks(s,i,j))}
+function checked(s,c){return danger(s,s.b.indexOf(c*6),c)}
+function apply(s,i,j,promo=5){
+ const b=s.b.slice(),p=b[i],c=s.side,king=p===6*c,pawn=p===c
+ let rights=s.rights.filter(r=>r!==i&&r!==j&&(!king||row(r)!==row(i)))
+ if(pawn&&j===s.ep)b[j+c*8]=0
+ if(king&&abs(j-i)===2){const r=j>i?i+3:i-4;b[(i+j)/2]=b[r];b[r]=0}
+ b[j]=pawn&&(row(j)===0||row(j)===7)?promo*c:p;b[i]=0
+ return {b,side:-c,rights,ep:pawn&&abs(i-j)===16?(i+j)/2:-1,quiet:pawn||s.b[j]?0:s.quiet+1}
+}
+function moves(s){
+ const list=[],c=s.side,b=s.b
+ b.forEach((p,i)=>{
+ if(p*c<=0)return
+ for(let j=0;j<64;j++){
+ if(b[j]*c>0)continue
+ let ok=attacks(s,i,j)
+ if(p===c)ok=ok?!!b[j]||j===s.ep:!b[j]&&(j===i-8*c||row(i)===(c===1?6:1)&&j===i-16*c&&!b[i-8*c])
+ if(p===6*c&&row(i)===row(j)&&abs(i-j)===2){
+ const d=sign(j-i),r=d>0?i+3:i-4
+ ok=s.rights.includes(r)&&b[r]===4*c&&!b[i+d]&&!b[j]&&(d>0||!b[i-3])&&!checked(s,c)&&!danger(s,i+d,c)
+ }
+ if(ok&&!checked(apply(s,i,j),c))list.push([i,j])
+ }
+ })
+ return list
+}
+const value=[0,100,320,330,500,900,0],key=s=>JSON.stringify([s.b,s.side,s.rights,s.ep])
+let game,historyList,selected,bot=true,pending,legal
+function fresh(){clearTimeout(pending);game=initial();historyList=[];selected=-1;render()}
+function play(i,j){
+ let promo=5
+ if(abs(game.b[i])===1&&[0,7].includes(row(j))&&(!bot||game.side===1))
+ promo=({Q:5,R:4,B:3,N:2})[(prompt('Promote to Q, R, B or N','Q')||'Q').toUpperCase()]||5
+ historyList.push(game);game=apply(game,i,j,promo);selected=-1;render()
+}
+function computer(){
+ let best=-Infinity,choice
+ for(const m of legal){
+ const t=apply(game,...m),reply=moves(t)
+ let score=value[abs(game.b[m[1]])]+Math.random()*12+(checked(t,1)?18:0)
+ if(abs(game.b[m[0]])===1&&row(m[1])===7)score+=800
+ score-=Math.max(0,...reply.map(a=>value[abs(t.b[a[1]])]))
+ if(!reply.length)score=checked(t,1)?1e6:0
+ if(score>best){best=score;choice=m}
+ }
+ if(choice)play(...choice)
+}
+function render(){
+ clearTimeout(pending)
+ const b=game.b,c=game.side,check=checked(game,c),name=c===1?'White':'Black'
+ legal=moves(game)
+ const pieces=b.filter(p=>p&&abs(p)!==6)
+ let result=!legal.length?check?'Checkmate · '+(c===1?'Black':'White')+' wins':'Stalemate':
+ game.quiet>=100?'Draw · 50 moves':historyList.filter(t=>key(t)===key(game)).length>=2?'Draw · repetition':
+ !pieces.length||pieces.length===1&&[2,3].includes(abs(pieces[0]))?'Draw · insufficient material':''
+ statusLine.textContent=result||name+' to move'+(check?' · Check':'')
+ $('#mode').textContent=bot?'Vs computer':'Two players'
+ $('#board').replaceChildren()
+ b.forEach((p,i)=>{
+ const el=document.createElement('button'),target=legal.some(([a,z])=>a===selected&&z===i)
+ el.className=((row(i)+col(i))%2?'':'light ')+(p<0?'black ':'')+(i===selected?'chosen':target?'legal':'')
+ el.textContent=' ♟♞♝♜♛♚'[abs(p)]+'\uFE0E'
+ el.setAttribute('aria-label','abcdefgh'[col(i)]+(8-row(i))+' '+(p?(p>0?'White ':'Black ')+['','pawn','knight','bishop','rook','queen','king'][abs(p)]:'empty'))
+ el.onclick=()=>{if(result||bot&&c<0)return;if(target)play(selected,i);else{selected=p*c>0&&selected!==i?i:-1;render()}}
+ $('#board').append(el)
+ })
+ if(!result&&bot&&c<0)pending=setTimeout(computer,380)
+}
+$('#new').onclick=fresh
+$('#mode').onclick=()=>{bot=!bot;fresh()}
+$('#undo').onclick=()=>{if(!historyList.length)return;game=historyList.pop();if(bot&&game.side<0&&historyList.length)game=historyList.pop();selected=-1;render()}
+function route(){
+ stop();clearTimeout(pending);chess=location.hash==='#chess'
+ $('#snakeView').hidden=chess;$('#chessView').hidden=!chess
+ $('h1').textContent=chess?'Play the next move':'Contribution trail'
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash===(chess?'#chess':'#snake')))
+ if(chess){if(game)render();else fresh()}else if(snake)draw();else reset()
+}
+onhashchange=route;route()
+</script></html>

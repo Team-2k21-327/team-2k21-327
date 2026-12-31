@@ -1,0 +1,47 @@
+Dynamic GitHub profile for team-2k21-327
+
+1. Extract this ZIP. Open the PUBLIC personal profile repository
+   https://github.com/team-2k21-327/team-2k21-327
+   If needed, create it with that exact repository name under your account.
+2. Copy the contents into the repository root, keeping the folder structure.
+   Include .github/workflows/profile.yml and .gitattributes, even if hidden.
+   Keep unrelated files and back up any custom README or Pages site first.
+   Commit and push to the default branch. GitHub Desktop works for this.
+   If using the website and it skips .github, use Add file > Create new file,
+   enter .github/workflows/profile.yml and paste the included YAML.
+3. Open Actions > Refresh profile. The first push should start a run.
+   You can also select Run workflow on the default branch. A successful
+   run replaces the waiting messages and commits the new cards and README.
+   Actions must be enabled and the bot must be allowed to push to that branch.
+   The built-in token is used. No password, PAT or API key is required.
+4. To host both games, open Settings > Pages > Deploy from a branch,
+   select the default branch and /docs, then Save. Skip if already configured.
+   GitHub Pages publishes the game page publicly. Check both links after deploy.
+   You can also open docs/index.html offline.
+
+What updates
+
+- A push to this profile's default branch runs the workflow. A schedule at
+  minutes 13 and 43 UTC checks for changes across your other repositories.
+  GitHub can delay scheduled jobs and contribution or language indexing.
+  Scheduled workflows may be disabled after 60 days of repository inactivity.
+  Re-enable the workflow in Actions if that happens.
+- GitHub provides the display name, avatar, bio, location and follower count.
+  The project and star totals cover public repositories you own, including forks.
+  The featured section shows public pinned repositories first and fills up
+  to six positions with recently pushed projects, excluding the profile
+  repository unless pinned.
+- Commits and contributions are GitHub's separate counts for the last year.
+  GitHub attribution rules apply. The animated Snake follows days with activity.
+  A day without contributions is still shown in the grid. The chess preview
+  is an animation. Click either preview to play on Pages.
+- Language percentages use GitHub Linguist bytes across all your original
+  public repositories. Forks are excluded from language totals. The supplied
+  profile scripts, cards and game page are marked generated in .gitattributes
+  to avoid skewing the chart. Libraries and frameworks are not separate
+  languages. Private repository code is never queried for the chart.
+- Edit scripts/template.md for your own introduction and headings. README.md
+  and five SVG cards are generated. Do not hand edit those output files.
+  The layout and TEAM wordmark retain the supplied GitSkins design.
+- On API failure the workflow stops before publishing. Review the failed
+  Actions step and rerun. The generator only commits changed files.
