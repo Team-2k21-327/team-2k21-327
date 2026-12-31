@@ -1,12 +1,12 @@
 <p align="center"><sub>AN EDITORIAL PROFILE · TEAM-2K21-327</sub></p>
 
-<p align="center"><a href="https://github.com/team-2k21-327"><img src="./assets/header.svg" width="702" alt="Team Work2k21 · @team-2k21-327 · Building with code on GitHub. Open Source, Projects, Systems"></a></p>
+<p align="center"><a href="https://github.com/Team-2k21-327"><img src="./assets/header.svg" width="702" alt="Team Work2k21 · @Team-2k21-327 · Building with code on GitHub. Open Source, Projects, Systems"></a></p>
 
 <p align="center"><img src="./assets/team.svg" width="702" alt="TEAM in terminal lettering"></p>
 
 <p align="center"><strong>Product-minded developer</strong> · the public internet</p>
 <p align="center">Building useful things and sharing the work in public.</p>
-<p align="center"><a href="https://github.com/team-2k21-327">GitHub</a></p>
+<p align="center"><a href="https://github.com/Team-2k21-327">GitHub</a></p>
 
 <p align="center">──────── ◇ ────────</p>
 
@@ -22,7 +22,10 @@
 <sub>ROLE · Product-minded developer<br>
 BASED · the public internet<br>
 FOCUS · building in public</sub><br><br>
-Waiting for GitHub Actions
+<strong>1</strong> public repo<br>
+<strong>4</strong> contributions<br>
+<strong>2</strong> commits<br>
+<strong>0</strong> followers<br><sub>Activity over the past year</sub>
 </td>
 </tr>
 </table>
@@ -31,7 +34,7 @@ Waiting for GitHub Actions
 
 ## In the current cut
 
-<p align="center"><img src="./assets/highlights.svg" width="702" alt="Waiting for GitHub Actions"></p>
+<p align="center"><img src="./assets/highlights.svg" width="702" alt="1 public repo · 0 stars · 4 contributions · 2 commits · 0 followers"></p>
 <p align="center"><sub>The ideas, experiments, and decisions moving the work forward.</sub></p>
 
 <p align="center">──────── ◇ ────────</p>
@@ -45,15 +48,15 @@ Waiting for GitHub Actions
 
 ## Featured reel
 
-Waiting for GitHub Actions
+No public projects to feature yet.
 
 <p align="center">──────── ◇ ────────</p>
-<p align="center"><sub>Waiting for GitHub Actions</sub></p>
+<p align="center"><sub>1 public repo · 0 stars · 4 contributions · 2 commits · 0 followers</sub></p>
 <p align="center">──────── ◇ ────────</p>
 
 ## Contribution trail
 
-<p align="center"><a href="https://team-2k21-327.github.io/team-2k21-327/#snake"><img src="./assets/snake.svg" width="702" alt="Waiting for GitHub Actions · Play Snake" title="Play Snake"></a></p>
+<p align="center"><a href="https://team-2k21-327.github.io/team-2k21-327/#snake"><img src="./assets/snake.svg" width="702" alt="4 contributions, one continuous run · Play Snake" title="Play Snake"></a></p>
 
 ## Play the next move
 
@@ -65,6 +68,6 @@ Waiting for GitHub Actions
 <h2 align="center">Keep the story moving</h2>
 
 <p align="center">I enjoy working with people who care about the details, share the context, and ship something useful.</p>
-<p align="center"><a href="https://github.com/team-2k21-327"><img src="./assets/contact.svg" width="702" alt="GitHub @team-2k21-327"></a></p>
-<p align="center"><a href="https://github.com/team-2k21-327">GitHub</a></p>
+<p align="center"><a href="https://github.com/Team-2k21-327"><img src="./assets/contact.svg" width="702" alt="GitHub @Team-2k21-327"></a></p>
+<p align="center"><a href="https://github.com/Team-2k21-327">GitHub</a></p>
 <p align="center"><sub>Team Work2k21 · profile design inspired by <a href="https://gitskins.com">GitSkins</a></sub></p>

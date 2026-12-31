@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="702" height="102" viewBox="0 0 702 102" font-family="DejaVu Sans,Arial,sans-serif">
-<title>team-2k21-327</title>
+<title>Team-2k21-327</title>
 <defs>
 <linearGradient id="base" x2="1" y2="1"><stop stop-color="#053d37"/><stop offset=".6" stop-color="#124e4c"/><stop offset="1" stop-color="#16334a"/></linearGradient>
 <radialGradient id="green" cx=".19" cy=".08" r=".48" gradientTransform="translate(.095 0) scale(.5 1)"><stop stop-color="#1c988b"/><stop offset="1" stop-color="#0b554e" stop-opacity="0"/></radialGradient>
@@ -8,5 +8,5 @@
 <clipPath id="portrait"><circle cx="78" cy="77" r="37"/></clipPath>
 </defs>
 <rect x="0.5" y="0.5" width="701" height="101" rx="16" fill="url(#base)" stroke="none"/><rect x="0.5" y="0.5" width="701" height="101" rx="16" fill="url(#green)" stroke="none"/><rect x="0.5" y="0.5" width="701" height="101" rx="16" fill="url(#blue)" stroke="#2b9485"/>
-<rect x="21" y="18" width="660" height="66" rx="15" fill="url(#panel)" stroke="#287f79"/><rect x="161" y="32" width="380" height="38" rx="19" fill="#071e21" stroke="#4fcdb7"/><text x="351" y="56" font-size="12" font-weight="700" fill="#d1faf4" text-anchor="middle">GitHub   @team-2k21-327</text>
+<rect x="21" y="18" width="660" height="66" rx="15" fill="url(#panel)" stroke="#287f79"/><rect x="161" y="32" width="380" height="38" rx="19" fill="#071e21" stroke="#4fcdb7"/><text x="351" y="56" font-size="12" font-weight="700" fill="#d1faf4" text-anchor="middle">GitHub   @Team-2k21-327</text>
 </svg>
