@@ -2,7 +2,7 @@
 
 <p align="center"><a href="https://github.com/Team-2k21-327"><img src="./assets/header.svg" width="702" alt="Team Work2k21 · @Team-2k21-327 · Building with code on GitHub. Open Source, Projects, Systems"></a></p>
 
-<p align="center"><img src="https://raw.githubusercontent.com/Team-2k21-327/team-2k21-327/44002281d6791e3869fd372b6b15835d5ea09013/assets/team.svg" width="702" alt="Terminal typing TEAM line by line"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Team-2k21-327/team-2k21-327/441834b29c592b144dbd1aefe869b9b1c2ba4ffa/assets/team.svg" width="702" alt="Terminal typing TEAM line by line"></p>
 
 <p align="center"><strong>Product-minded developer</strong> · the public internet</p>
 <p align="center">Building useful things and sharing the work in public.</p>
@@ -23,8 +23,8 @@
 BASED · the public internet<br>
 FOCUS · building in public</sub><br><br>
 <strong>1</strong> public repo<br>
-<strong>10</strong> contributions<br>
-<strong>8</strong> commits<br>
+<strong>12</strong> contributions<br>
+<strong>10</strong> commits<br>
 <strong>0</strong> followers<br><sub>Activity over the past year</sub>
 </td>
 </tr>
@@ -34,7 +34,7 @@ FOCUS · building in public</sub><br><br>
 
 ## In the current cut
 
-<p align="center"><img src="./assets/highlights.svg" width="702" alt="1 public repo · 0 stars · 10 contributions · 8 commits · 0 followers"></p>
+<p align="center"><img src="./assets/highlights.svg" width="702" alt="1 public repo · 0 stars · 12 contributions · 10 commits · 0 followers"></p>
 <p align="center"><sub>The ideas, experiments, and decisions moving the work forward.</sub></p>
 
 <p align="center">──────── ◇ ────────</p>
@@ -51,12 +51,12 @@ FOCUS · building in public</sub><br><br>
 No public projects to feature yet.
 
 <p align="center">──────── ◇ ────────</p>
-<p align="center"><sub>1 public repo · 0 stars · 10 contributions · 8 commits · 0 followers</sub></p>
+<p align="center"><sub>1 public repo · 0 stars · 12 contributions · 10 commits · 0 followers</sub></p>
 <p align="center">──────── ◇ ────────</p>
 
 ## Contribution trail
 
-<p align="center"><a href="https://team-2k21-327.github.io/team-2k21-327/#snake"><img src="./assets/snake.svg" width="702" alt="10 contributions, one continuous run · Play Snake" title="Play Snake"></a></p>
+<p align="center"><a href="https://team-2k21-327.github.io/team-2k21-327/#snake"><img src="./assets/snake.svg" width="702" alt="12 contributions, one continuous run · Play Snake" title="Play Snake"></a></p>
 
 ## Play the next move
 
