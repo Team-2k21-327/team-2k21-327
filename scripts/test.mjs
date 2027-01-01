@@ -68,7 +68,7 @@ test('removing a year of activity leaves the next year intact',async()=>{
  assert.doesNotMatch(after['README.md'],/past year|undefined/)
 })
 
-test('one calendar, seven bites on January 1 and a fresh counter in December',async()=>{
+test('one calendar, one bite for seven contributions on January 1 and a fresh counter in December',async()=>{
  const years=await collectYears(async(_,{from})=>{
    const date=from.startsWith('2027')?'2027-01-01':'2026-12-31'
    const n=date.startsWith('2027')?7:2
@@ -81,7 +81,19 @@ test('one calendar, seven bites on January 1 and a fresh counter in December',as
  assert.match(svg,/2027-01-01 · 7 contributions · 6 commits/)
  assert.match(svg,/2026-12-31 · 2 contributions · 1 commit/)
  assert.equal(svg.match(/<title>202[67]-/g).length,2)
- for(let i=0;i<=7;i++)assert.ok(svg.includes('Collected  '+i+' / 7<'))
+ assert.deepEqual(svg.match(/Collected  [0-9]+ \/ 7/g),['Collected  0 / 7','Collected  7 / 7'])
  assert.match(svg,/Collected  7 \/ 7[^]*Collected  0 \/ 2/)
  assert.match(svg,/x="63" y="148" width="10" height="10" rx="2" fill="#39d353"/)
+})
+
+test('seven anonymized contributions included once across three active days',async()=>{
+ const years=await collectYears(async()=>({user:{contributionsCollection:{
+   totalCommitContributions:6,restrictedContributionsCount:7,
+   contributionCalendar:{weeks:[{contributionDays:[
+     {date:'2026-12-12',contributionCount:1},{date:'2026-12-15',contributionCount:3},{date:'2026-12-31',contributionCount:11}
+   ]}]}}}}),'demo','2026-12-12',new Date('2026-12-31T11:00Z'))
+ const svg=render({login:'demo',followers:{totalCount:0},repos:[],pinnedItems:{nodes:[]},years},'demo','demo',template)['assets/snake.svg']
+ assert.match(svg,/15 contributions in 2026 · 6 public commits/)
+ assert.deepEqual(svg.match(/Collected  [0-9]+ \/ 15/g),[0,1,4,15].map(n=>'Collected  '+n+' / 15'))
+ assert.equal(svg.match(/<animateMotion /g).length,18)
 })

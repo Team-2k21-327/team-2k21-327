@@ -33,7 +33,12 @@ What updates
   repository unless pinned.
 - The summary shows this calendar year's contributions and commits.
   One calendar in assets/snake.svg cycles from newest to oldest, then repeats.
-  Each green square is a day. Each contribution counts once, including commits.
+  Each green day disappears in one bite. The score and tail increase by the
+  full daily count. Commits are included, never counted twice.
+  Keep Private contributions checked in GitHub profile > Contribution settings
+  to include anonymized private activity. No private repository data is fetched.
+  Private activity is included in contributions without guessing its type.
+  Published calendars and their Git history are public.
   Per-day commit counts appear when GitHub provides complete matching data.
   Each year also has an independent assets/snake-YYYY.svg archive.
   Years roll over at midnight in Karachi on the next scheduled refresh.

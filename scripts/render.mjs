@@ -48,7 +48,7 @@ export function render(u,owner,repo,template){
    return [lang,pct<.1?'<0.1%':Number(pct.toFixed(1))+'%']
  })
  const pending='Waiting for GitHub Actions'
- const stats=u?[count(repos.length,'public repo'),count(repos.reduce((n,r)=>n+r.stargazerCount,0),'star'),count(cal.totalContributions,'contribution'),count(current.totalCommitContributions,'commit'),count(u.followers.totalCount,'follower')]:[]
+ const stats=u?[count(repos.length,'public repo'),count(repos.reduce((n,r)=>n+r.stargazerCount,0),'star'),count(cal.totalContributions,'contribution'),count(current.totalCommitContributions,current.restricted?'public commit':'commit'),count(u.followers.totalCount,'follower')]:[]
  const summary=current?current.year+' · '+stats.join(' · '):pending
  const featured=new Map()
  for(const r of [...(u?.pinnedItems.nodes||[]),...repos.filter(r=>r.name.toLowerCase()!==repo.toLowerCase()).sort((a,b)=>String(b.pushedAt||'').localeCompare(a.pushedAt||''))]){
@@ -59,7 +59,7 @@ export function render(u,owner,repo,template){
  const fields={login,name,location,bio,upper:login.toUpperCase(),pages:login.toLowerCase()+'.github.io'+(repo.toLowerCase()===login.toLowerCase()+'.github.io'?'':'/'+repo),summary,highlights:summary,stack:rows.map(r=>r.join(' ')).join(' · ')||'Language Stack'}
  const html={featured:links||(u?'No public projects to feature yet.':pending),stats:stats.length?[0,2,3,4].map(i=>stats[i].replace(/^([\d,]+)/,'<strong>$1</strong>')).join('<br>\n')+'<br><sub>Activity in '+current.year+'</sub>':pending}
  for(const entry of years)annualFiles['assets/snake-'+entry.year+'.svg']=calendar([entry])
- const caption=years.map(y=>y.year+' · '+count(y.contributionCalendar.totalContributions,'contribution')+' · '+count(y.totalCommitContributions,'commit')).join(' / ')
+ const caption=years.map(y=>y.year+' · '+count(y.contributionCalendar.totalContributions,'contribution')+' · '+count(y.totalCommitContributions,y.restricted?'public commit':'commit')).join(' / ')
  html.annualTrails='<p align="center"><a href="https://'+esc(fields.pages)+'/#snake"><img src="./assets/snake.svg" width="912" alt="'+esc(caption)+'" title="Play Snake"></a></p>'
  const readme=template.replace(/\{\{(\w+)\}\}/g,(_,k)=>html[k]??esc(fields[k])).trimEnd()
  let hero=panel(21,21,660,154)+rect(38,37,80,80,40,'#0a1720','#45bfb2')

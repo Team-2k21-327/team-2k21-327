@@ -12,6 +12,7 @@ export async function collectYears(query,login,createdAt,now=new Date()){
    const {user}=await query(`query($login:String!,$from:DateTime!,$to:DateTime!){
      user(login:$login){
        contributionsCollection(from:$from,to:$to){
+         restrictedContributionsCount
          totalCommitContributions
          commitContributionsByRepository(maxRepositories:100){contributions(first:100){nodes{occurredAt commitCount} pageInfo{hasNextPage}}}
          contributionCalendar{weeks{contributionDays{date contributionCount}}}
@@ -35,7 +36,9 @@ export async function collectYears(query,login,createdAt,now=new Date()){
      &&days.reduce((sum,d)=>sum+(byDate.get(d.date)||0),0)===totalCommitContributions){
      for(const d of days)d.commits=byDate.get(d.date)||0
    }
-   history.push({year,totalCommitContributions,contributionCalendar:{totalContributions,weeks:[{contributionDays:days}]}})
+   // Anonymized contributions are already in the daily counts. Never add them twice.
+   const restricted=user.contributionsCollection.restrictedContributionsCount||0
+   history.push({year,restricted,totalCommitContributions,contributionCalendar:{totalContributions,weeks:[{contributionDays:days}]}})
  }
  return history
 }
