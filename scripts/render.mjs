@@ -31,75 +31,68 @@ function stack(rows,pending){
  return card(h,'Language Stack',body)
 }
 function trail(calendar,label){
- const weeks=calendar?.weeks||[],cols=Math.max(53,weeks.length),pitch=604/cols
- const weeksWithDays=weeks.map(w=>new Map(w.contributionDays.map(d=>[d.weekday,d])))
- const food=[],points=[]
- let grid='',distance=0,total=0
- // Cross each week once, alternating direction so the snake never doubles back.
- function visit(i,j){
-   const x=+(42+i*pitch).toFixed(3),y=+(88+j*pitch).toFixed(3)
-   const prev=points.at(-1)
-   if(prev)distance+=Math.hypot(x-prev.x,y-prev.y)
-   points.push({x,y})
-   const d=weeksWithDays[i]?.get(j)
-   if(d?.contributionCount>0){
-     total+=d.contributionCount
-     food.push({x,y,d,distance,total})
+ // Keep the original date for each bite, even when several share a day.
+ const food=[]
+ for(const week of calendar?.weeks||[]){
+   for(const day of week.contributionDays){
+     for(let i=1;i<=day.contributionCount;i++)food.push({date:day.date,index:i})
    }
  }
- const max=Math.max(1,...weeks.flatMap(w=>w.contributionDays.map(d=>d.contributionCount)))
- visit(-1,3)
- let row=3,down=true
- for(let i=0;i<cols;i++){
-   const active=[]
-   for(let j=0;j<7;j++){
-     const day=weeksWithDays[i]?.get(j)
-     grid+=rect((37.5+i*pitch).toFixed(2),(83.5+j*pitch).toFixed(2),9,9,2,day?'#16373a':'#102d31')
-     if(day?.contributionCount)active.push(j)
-   }
-   if(active.length){
-     if(!down)active.reverse()
-     for(const j of active)visit(i,j)
-     row=active.at(-1)
-     down=!down
-   }else visit(i,row)
- }
- // Run along the lower edge after the last bite so the full tail stays visible.
- visit(cols,row);visit(cols,8);visit(-1,8)
- const seconds=Math.max(14,distance/123),speed=distance/seconds
- const time=n=>+(n/distance).toFixed(6)
- const loop=' dur="'+seconds.toFixed(3)+'s" repeatCount="indefinite"'
- const opacity=(values,times)=>'<animate attributeName="opacity" calcMode="discrete" values="'+values+'" keyTimes="'+times+'"'+loop+'/>'
- let body=panel(22,21,658,172)+text(37,47,'S N A K E   T R A I L',10,800,mint)+text(37,67,label,14,800)+grid
+ const total=food.length
+ // Spread the squares along a winding route. Densify the grid for busy years.
+ let cols=53,rows=7
+ while(cols*rows<total+10){cols+=6;rows=2*Math.floor(cols/15)+1}
+ const pitch=604/cols,side=pitch*.79,round=n=>+n.toFixed(4)
+ const xy=(i,j)=>[round(37+(i+.5)*pitch),round(82+(j+.5)*pitch)]
+ const tile=(x,y,fill)=>rect(round(x-side/2),round(y-side/2),round(side),round(side),round(side*.22),fill)
+ let body=panel(22,21,658,172)+text(37,47,'S N A K E   T R A I L',10,800,mint)+text(37,67,label,14,800)
+ for(let j=0;j<rows;j++)for(let i=0;i<cols;i++)body+=tile(...xy(i,j),'#16373a')
  if(!total)return card(215,label,body)
- body+='<defs><path id="route" d="M'+points.map(p=>p.x+' '+p.y).join(' L')+'"/></defs>'
+
+ const route=[],slots=[]
+ const lanes=total<=145?3:total<=245?5:rows
+ for(let lane=0;lane<lanes;lane++){
+   const row=Math.round(lane*(rows-1)/(lanes-1))
+   const left=lane%2===0
+   route.push(xy(left?0:cols-1,row),xy(left?cols-1:0,row))
+   for(let i=0;i<cols;i++){
+     if(lane===0&&i<4)continue
+     slots.push({pos:xy(left?i:cols-1-i,row),step:lane*(cols-1)+row+i})
+   }
+ }
+ // Continue after the final square to display the fully grown snake.
+ route.push(xy(cols-1,rows+1),xy(cols-25,rows+1))
+ const steps=lanes*(cols-1)+rows+1+24
+ const seconds=Math.max(16,Math.min(120,total*1.2+3))
+ const loop=' dur="'+seconds+'s" repeatCount="indefinite"'
+ const opacity=(values,times)=>'<animate attributeName="opacity" calcMode="discrete" values="'+values+'" keyTimes="'+times+'"'+loop+'/>'
+ const hits=food.map((item,i)=>{
+   const slot=slots[Math.floor((i+.5)*slots.length/total)]
+   return {...item,...slot,time:+(slot.step/steps).toFixed(8)}
+ })
+ body+='<defs><path id="route" d="M'+route.map(p=>p.join(' ')).join(' L')+'"/></defs>'
  const end='text-anchor="end"'
  body+=text(655,47,'C O L L E C T E D',9,700,mint,end)
  function score(value,start,stop){
    const anim=start?opacity('0;1;0;0','0;'+start+';'+stop+';1'):opacity('1;0;0','0;'+stop+';1')
    return '<g opacity="'+(start?0:1)+'">'+text(655,67,num(value)+' / '+num(total),14,800,'#aff9e7',end)+anim+'</g>'
  }
- body+=score(0,0,time(food[0].distance))
- const growth=[]
- // One extra segment per contribution, scaled for very busy calendars.
- const capacity=Math.min(48,total)
- for(const [i,f] of food.entries()){
-   const {x,y,d}=f,hit=time(f.distance),n=d.contributionCount
-   const shade=Math.ceil(4*Math.sqrt(n/max))
-   body+='<g><title>'+esc(d.date+' · '+count(n,'contribution'))+'</title>'+
-     rect(x-4.5,y-4.5,9,9,2,['','#24957f','#34b79c','#51d9c2','#89fbe4'][shade])+
-     opacity('1;0;0','0;'+hit+';1')+'</g>'
-   body+=score(f.total,hit,food[i+1]?time(food[i+1].distance):.999999)
-   while(growth.length<Math.round(capacity*f.total/total))growth.push(f.distance)
+ body+=score(0,0,hits[0].time)
+ for(const [i,hit] of hits.entries()){
+   body+='<g><title>'+esc(hit.date+' · contribution '+hit.index)+'</title>'+
+     tile(...hit.pos,'#68f5d9')+opacity('1;0;0','0;'+hit.time+';1')+'</g>'
+   body+=score(i+1,hit.time,hits[i+1]?.time??.99999999)
  }
- const segmentCount=3+growth.length
+ // Each bite hides one square, updates the counter and reveals one tail segment
+ // at exactly the same time. The tail follows the head along the same path.
+ const segmentCount=3+total
  for(let k=segmentCount-1;k>=0;k--){
-   const lag=k*10
-   const appear=Math.max(lag,k<3?0:growth[k-3])
+   const lag=k*.91/steps
+   const appear=k<3?+lag.toFixed(8):hits[k-3].time
    const shape=k?rect(-4.5,-4.5,9,9,2.5,'#39d5b5'):rect(-6,-6,12,12,4,'#b0fff0')+rect(-3,-3,2,2,1,'#113331')+rect(1,-3,2,2,1,'#113331')
-   const show=appear?opacity('0;1;0;0','0;'+time(appear)+';0.992;1'):opacity('1;0;0','0;0.992;1')
-   body+='<g opacity="0">'+show+'<g opacity="'+(1-.68*k/segmentCount).toFixed(2)+'">'+shape+
-      '<animateMotion begin="'+(lag/speed).toFixed(4)+'s"'+loop+'><mpath xlink:href="#route"/></animateMotion></g></g>'
+   const show=appear?opacity('0;1;0;0','0;'+appear+';0.99999;1'):opacity('1;0;0','0;0.99999;1')
+   body+='<g opacity="0">'+show+'<g opacity="'+(1-.64*k/segmentCount).toFixed(2)+'"><g transform="scale('+round(pitch/11.4)+')">'+shape+'</g>'+
+      '<animateMotion begin="'+(lag*seconds).toFixed(6)+'s"'+loop+'><mpath xlink:href="#route"/></animateMotion></g></g>'
  }
  return card(215,label,body)
 }
