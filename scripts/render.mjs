@@ -100,7 +100,9 @@ export function render(u,owner,repo,template){
  const login=u?.login||owner,name=clean(u?.name)||(!u&&login==='team-2k21-327'?'Team Work2k21':login)
  const bio=clean(u?.bio)||'Building with code on GitHub.',location=clean(u?.location)||'the public internet'
  const repos=(u?.repos||[]).filter(r=>!r.isPrivate)
- const cal=u?.contributionsCollection.contributionCalendar
+ const years=u?.years||[]
+ const current=years[0]
+ const cal=current?.contributionCalendar
  const totals=new Map()
  for(const r of repos)if(!r.isFork)for(const e of r.languages.edges){
    if(e.size>0)totals.set(e.node.name,(totals.get(e.node.name)||0)+e.size)
@@ -111,16 +113,22 @@ export function render(u,owner,repo,template){
    return [lang,pct<.1?'<0.1%':Number(pct.toFixed(1))+'%']
  })
  const pending='Waiting for GitHub Actions'
- const stats=u?[count(repos.length,'public repo'),count(repos.reduce((n,r)=>n+r.stargazerCount,0),'star'),count(cal.totalContributions,'contribution'),count(u.contributionsCollection.totalCommitContributions,'commit'),count(u.followers.totalCount,'follower')]:[]
- const summary=stats.join(' · ')||pending
+ const stats=u?[count(repos.length,'public repo'),count(repos.reduce((n,r)=>n+r.stargazerCount,0),'star'),count(cal.totalContributions,'contribution'),count(current.totalCommitContributions,'commit'),count(u.followers.totalCount,'follower')]:[]
+ const summary=current?current.year+' · '+stats.join(' · '):pending
  const featured=new Map()
  for(const r of [...(u?.pinnedItems.nodes||[]),...repos.filter(r=>r.name.toLowerCase()!==repo.toLowerCase()).sort((a,b)=>String(b.pushedAt||'').localeCompare(a.pushedAt||''))]){
    if(r&&!r.isPrivate&&!featured.has(r.nameWithOwner))featured.set(r.nameWithOwner,r)
  }
  const links=[...featured.values()].slice(0,6).map(r=>`<p><a href="${esc(r.url)}"><strong>${esc(r.nameWithOwner)}</strong></a> · ${esc(r.primaryLanguage?.name||'Repository')} · ${count(r.stargazerCount,'star')}</p>`).join('\n')
- const label=u?stats[2]+' · past year':pending
- const fields={login,name,location,bio,upper:login.toUpperCase(),pages:login.toLowerCase()+'.github.io'+(repo.toLowerCase()===login.toLowerCase()+'.github.io'?'':'/'+repo),summary,highlights:summary,stack:rows.map(r=>r.join(' ')).join(' · ')||'Language Stack',snake:label+' · Play Snake'}
- const html={featured:links||(u?'No public projects to feature yet.':pending),stats:stats.length?[0,2,3,4].map(i=>stats[i].replace(/^([\d,]+)/,'<strong>$1</strong>')).join('<br>\n')+'<br><sub>Activity over the past year</sub>':pending}
+ const annualFiles={}
+ const fields={login,name,location,bio,upper:login.toUpperCase(),pages:login.toLowerCase()+'.github.io'+(repo.toLowerCase()===login.toLowerCase()+'.github.io'?'':'/'+repo),summary,highlights:summary,stack:rows.map(r=>r.join(' ')).join(' · ')||'Language Stack'}
+ const html={featured:links||(u?'No public projects to feature yet.':pending),stats:stats.length?[0,2,3,4].map(i=>stats[i].replace(/^([\d,]+)/,'<strong>$1</strong>')).join('<br>\n')+'<br><sub>Activity in '+current.year+'</sub>':pending}
+ html.annualTrails=years.map(({year,contributionCalendar:calendar,totalCommitContributions:commits})=>{
+   const label=year+' · '+count(calendar.totalContributions,'contribution')+' · '+count(commits,'commit')
+   const path='assets/snake-'+year+'.svg'
+   annualFiles[path]=trail(calendar,label)
+   return '### '+year+'\n\n<p align="center"><a href="https://'+esc(fields.pages)+'/#snake"><img src="./'+path+'" width="702" alt="'+esc(label)+' · Play Snake" title="Play Snake"></a></p>'
+ }).join('\n\n')||pending
  const readme=template.replace(/\{\{(\w+)\}\}/g,(_,k)=>html[k]??esc(fields[k])).trimEnd()
  let hero=panel(21,21,660,154)+rect(38,37,80,80,40,'#0a1720','#45bfb2')
  hero+=u?.photo?`<image x="41" y="40" width="74" height="74" clip-path="url(#portrait)" xlink:href="${u.photo}"/>`:text(78,87,login.slice(0,2).toUpperCase(),26,800,mint,'text-anchor="middle"')
@@ -129,7 +137,7 @@ export function render(u,owner,repo,template){
  let highlights=text(24,36,'H I G H L I G H T S',10,800,mint)
  ;[stats[3]||'Commits',stats[0]||'Public repositories',stats[1]||'Stars'].forEach((t,i)=>{
    const x=22+i*223
-   highlights+=panel(x,49,210,79)+rect(x,67,4,42,2,['#46d5be','#2cd4e6','#619deb'][i])+text(x+17,80,t,13,800)+text(x+17,103,u?['Over the past year','A body of work in motion','Across public repositories'][i]:'Awaiting first refresh',10,500,mint)
+   highlights+=panel(x,49,210,79)+rect(x,67,4,42,2,['#46d5be','#2cd4e6','#619deb'][i])+text(x+17,80,t,13,800)+text(x+17,103,u?['Commits in '+current.year,'A body of work in motion','Across public repositories'][i]:'Awaiting first refresh',10,500,mint)
  })
- return {'README.md':readme,'assets/header.svg':card(196,name,hero),'assets/contact.svg':card(102,login,panel(21,18,660,66)+rect(161,32,380,38,19,'#071e21','#4fcdb7')+text(351,56,'GitHub   @'+login,12,700,'#d1faf4','text-anchor="middle"')),'assets/highlights.svg':card(147,summary,highlights),'assets/stack.svg':stack(rows,!u),'assets/snake.svg':trail(cal,label)}
+ return {'README.md':readme,'assets/header.svg':card(196,name,hero),'assets/contact.svg':card(102,login,panel(21,18,660,66)+rect(161,32,380,38,19,'#071e21','#4fcdb7')+text(351,56,'GitHub   @'+login,12,700,'#d1faf4','text-anchor="middle"')),'assets/highlights.svg':card(147,summary,highlights),'assets/stack.svg':stack(rows,!u),...annualFiles,'assets/snake.svg':current?annualFiles['assets/snake-'+current.year+'.svg']:trail(null,pending)}
 }

@@ -1,3 +1,4 @@
+import {collectYears} from './years.mjs'
 import {render} from './render.mjs'
 import {readFileSync,writeFileSync} from 'node:fs'
 const owner=process.env.GITHUB_REPOSITORY_OWNER || 'team-2k21-327'
@@ -20,13 +21,11 @@ async function collect(){
     user(login:$login){
       login name bio location avatarUrl(size:160) followers{totalCount}
       pinnedItems(first:6,types:[REPOSITORY]){nodes{... on Repository{${project}}}}
-      contributionsCollection{
-        totalCommitContributions
-        contributionCalendar{totalContributions weeks{contributionDays{date weekday contributionCount}}}
-      }
+      createdAt
     }
   }`,{login:owner})
   if(!user)throw Error('Expected a personal GitHub profile.')
+  user.years=await collectYears(query,owner,user.createdAt)
   user.repos=[]
   let cursor=null
   do{

@@ -51,9 +51,9 @@ FOCUS · building in public</sub><br><br>
 <p align="center"><sub>{{summary}}</sub></p>
 <p align="center">──────── ◇ ────────</p>
 
-## Contribution trail
+## Contributions by year
 
-<p align="center"><a href="https://{{pages}}/#snake"><img src="./assets/snake.svg" width="702" alt="{{snake}}" title="Play Snake"></a></p>
+{{annualTrails}}
 
 ## Play the next move
 

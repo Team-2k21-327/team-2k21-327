@@ -31,17 +31,21 @@ What updates
   The featured section shows public pinned repositories first and fills up
   to six positions with recently pushed projects, excluding the profile
   repository unless pinned.
-- Commits and contributions are GitHub's separate counts for the last year.
-  GitHub attribution rules apply. The animated Snake follows days with activity.
-  A day without contributions is still shown in the grid. The chess preview
-  is an animation. Click either preview to play on Pages.
+- The summary shows this calendar year's contributions and commits.
+  Each year from account creation has its own assets/snake-YYYY.svg. The
+  newest year appears first. Each contribution adds one square and one
+  segment. assets/snake.svg also shows the current year for existing links.
+  Years roll over at midnight in Karachi on the next scheduled refresh.
+  GitHub determines attribution. Historical changes are reflected when GitHub
+  updates its calendar. The profile does not back up or restore Git commits.
+  Click any Snake or chess preview to play on Pages.
 - Language percentages use GitHub Linguist bytes across all your original
   public repositories. Forks are excluded from language totals. The supplied
   profile scripts, cards and game page are marked generated in .gitattributes
   to avoid skewing the chart. Libraries and frameworks are not separate
   languages. Private repository code is never queried for the chart.
 - Edit scripts/template.md for your own introduction and headings. README.md
-  and five SVG cards are generated. Do not hand edit those output files.
+  and the SVG cards are generated. Do not hand edit those output files.
   The layout and TEAM wordmark retain the supplied GitSkins design.
 - On API failure the workflow stops before publishing. Review the failed
   Actions step and rerun. The generator only commits changed files.
