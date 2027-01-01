@@ -2,7 +2,7 @@
 
 <p align="center"><a href="https://github.com/{{login}}"><img src="./assets/header.svg" width="702" alt="{{name}} · @{{login}} · {{bio}} Open Source, Projects, Systems"></a></p>
 
-<p align="center"><img src="https://raw.githubusercontent.com/Team-2k21-327/team-2k21-327/8b02235cb15c962a4dacb4549e751d7ae0e406ac/assets/team.svg" width="702" alt="Terminal typing TEAM line by line"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Team-2k21-327/team-2k21-327/44002281d6791e3869fd372b6b15835d5ea09013/assets/team.svg" width="702" alt="Terminal typing TEAM line by line"></p>
 
 <p align="center"><strong>Product-minded developer</strong> · {{location}}</p>
 <p align="center">Building useful things and sharing the work in public.</p>
