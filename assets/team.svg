@@ -22,62 +22,62 @@
  text[clip-path="url(#line10)"]{clip-path:url(#line10)}
  text[clip-path="url(#line11)"]{clip-path:url(#line11)}
  
- .printCmd{animation:printCmd 20s steps(18,end) infinite}
- @keyframes printCmd{0%,3.80004%{transform:translateX(0)}18.9%,100%{transform:translateX(153.360px)}}
- .focusCmd{animation:focusCmd 20s step-end infinite}
- @keyframes focusCmd{0%{opacity:0}3.80004%{opacity:1}22.10004%{opacity:0}}
- .print0{animation:print0 20s steps(75,end) infinite}
- @keyframes print0{0%,22.10004%{transform:translateX(0)}26.37504%,100%{transform:translateX(639.000px)}}
- .focus0{animation:focus0 20s step-end infinite}
- @keyframes focus0{0%{opacity:0}22.10004%{opacity:1}26.81496%{opacity:0}}
- .print1{animation:print1 20s steps(75,end) infinite}
- @keyframes print1{0%,26.81496%{transform:translateX(0)}31.08996%,100%{transform:translateX(639.000px)}}
- .focus1{animation:focus1 20s step-end infinite}
- @keyframes focus1{0%{opacity:0}26.81496%{opacity:1}31.53%{opacity:0}}
- .print2{animation:print2 20s steps(75,end) infinite}
- @keyframes print2{0%,31.53%{transform:translateX(0)}35.805%,100%{transform:translateX(639.000px)}}
- .focus2{animation:focus2 20s step-end infinite}
- @keyframes focus2{0%{opacity:0}31.53%{opacity:1}36.24504%{opacity:0}}
- .print3{animation:print3 20s steps(75,end) infinite}
- @keyframes print3{0%,36.24504%{transform:translateX(0)}40.52004%,100%{transform:translateX(639.000px)}}
- .focus3{animation:focus3 20s step-end infinite}
- @keyframes focus3{0%{opacity:0}36.24504%{opacity:1}40.95996%{opacity:0}}
- .print4{animation:print4 20s steps(75,end) infinite}
- @keyframes print4{0%,40.95996%{transform:translateX(0)}45.23496%,100%{transform:translateX(639.000px)}}
- .focus4{animation:focus4 20s step-end infinite}
- @keyframes focus4{0%{opacity:0}40.95996%{opacity:1}45.675%{opacity:0}}
- .print5{animation:print5 20s steps(75,end) infinite}
- @keyframes print5{0%,45.675%{transform:translateX(0)}49.95%,100%{transform:translateX(639.000px)}}
- .focus5{animation:focus5 20s step-end infinite}
- @keyframes focus5{0%{opacity:0}45.675%{opacity:1}50.39004%{opacity:0}}
- .print6{animation:print6 20s steps(75,end) infinite}
- @keyframes print6{0%,50.39004%{transform:translateX(0)}54.66504%,100%{transform:translateX(639.000px)}}
- .focus6{animation:focus6 20s step-end infinite}
- @keyframes focus6{0%{opacity:0}50.39004%{opacity:1}55.10496%{opacity:0}}
- .print7{animation:print7 20s steps(75,end) infinite}
- @keyframes print7{0%,55.10496%{transform:translateX(0)}59.37996%,100%{transform:translateX(639.000px)}}
- .focus7{animation:focus7 20s step-end infinite}
- @keyframes focus7{0%{opacity:0}55.10496%{opacity:1}59.82%{opacity:0}}
- .print8{animation:print8 20s steps(75,end) infinite}
- @keyframes print8{0%,59.82%{transform:translateX(0)}64.095%,100%{transform:translateX(639.000px)}}
- .focus8{animation:focus8 20s step-end infinite}
- @keyframes focus8{0%{opacity:0}59.82%{opacity:1}64.53504%{opacity:0}}
- .print9{animation:print9 20s steps(75,end) infinite}
- @keyframes print9{0%,64.53504%{transform:translateX(0)}68.81004%,100%{transform:translateX(639.000px)}}
- .focus9{animation:focus9 20s step-end infinite}
- @keyframes focus9{0%{opacity:0}64.53504%{opacity:1}69.24996%{opacity:0}}
- .print10{animation:print10 20s steps(75,end) infinite}
- @keyframes print10{0%,69.24996%{transform:translateX(0)}73.52496%,100%{transform:translateX(639.000px)}}
- .focus10{animation:focus10 20s step-end infinite}
- @keyframes focus10{0%{opacity:0}69.24996%{opacity:1}73.965%{opacity:0}}
- .print11{animation:print11 20s steps(74,end) infinite}
- @keyframes print11{0%,73.965%{transform:translateX(0)}78.183%,100%{transform:translateX(630.480px)}}
- .focus11{animation:focus11 20s step-end infinite}
- @keyframes focus11{0%{opacity:0}73.965%{opacity:1}78.62304%{opacity:0}}
- .initial{animation:initialCursor 20s step-end infinite}
- @keyframes initialCursor{0%{opacity:1}3.80004%{opacity:0}}
- .return{animation:done 20s step-end infinite}
- @keyframes done{0%{opacity:0}79.623%{opacity:1}}
+ .printCmd{animation:printCmd 17.124300s steps(18,end) infinite}
+ @keyframes printCmd{0%,2.219092%{transform:translateX(0)}11.036947%,100%{transform:translateX(153.360px)}}
+ .focusCmd{animation:focusCmd 17.124300s step-end infinite}
+ @keyframes focusCmd{0%{opacity:0}2.219092%{opacity:1}12.90566%{opacity:0}}
+ .print0{animation:print0 17.124300s steps(75,end) infinite}
+ @keyframes print0{0%,12.90566%{transform:translateX(0)}17.898565%,100%{transform:translateX(639.000px)}}
+ .focus0{animation:focus0 17.124300s step-end infinite}
+ @keyframes focus0{0%{opacity:0}12.90566%{opacity:1}18.155463%{opacity:0}}
+ .print1{animation:print1 17.124300s steps(75,end) infinite}
+ @keyframes print1{0%,18.155463%{transform:translateX(0)}23.148368%,100%{transform:translateX(639.000px)}}
+ .focus1{animation:focus1 17.124300s step-end infinite}
+ @keyframes focus1{0%{opacity:0}18.155463%{opacity:1}23.405336%{opacity:0}}
+ .print2{animation:print2 17.124300s steps(75,end) infinite}
+ @keyframes print2{0%,23.405336%{transform:translateX(0)}28.398241%,100%{transform:translateX(639.000px)}}
+ .focus2{animation:focus2 17.124300s step-end infinite}
+ @keyframes focus2{0%{opacity:0}23.405336%{opacity:1}28.655209%{opacity:0}}
+ .print3{animation:print3 17.124300s steps(75,end) infinite}
+ @keyframes print3{0%,28.655209%{transform:translateX(0)}33.648114%,100%{transform:translateX(639.000px)}}
+ .focus3{animation:focus3 17.124300s step-end infinite}
+ @keyframes focus3{0%{opacity:0}28.655209%{opacity:1}33.905012%{opacity:0}}
+ .print4{animation:print4 17.124300s steps(75,end) infinite}
+ @keyframes print4{0%,33.905012%{transform:translateX(0)}38.897917%,100%{transform:translateX(639.000px)}}
+ .focus4{animation:focus4 17.124300s step-end infinite}
+ @keyframes focus4{0%{opacity:0}33.905012%{opacity:1}39.154885%{opacity:0}}
+ .print5{animation:print5 17.124300s steps(75,end) infinite}
+ @keyframes print5{0%,39.154885%{transform:translateX(0)}44.14779%,100%{transform:translateX(639.000px)}}
+ .focus5{animation:focus5 17.124300s step-end infinite}
+ @keyframes focus5{0%{opacity:0}39.154885%{opacity:1}44.404758%{opacity:0}}
+ .print6{animation:print6 17.124300s steps(75,end) infinite}
+ @keyframes print6{0%,44.404758%{transform:translateX(0)}49.397663%,100%{transform:translateX(639.000px)}}
+ .focus6{animation:focus6 17.124300s step-end infinite}
+ @keyframes focus6{0%{opacity:0}44.404758%{opacity:1}49.654561%{opacity:0}}
+ .print7{animation:print7 17.124300s steps(75,end) infinite}
+ @keyframes print7{0%,49.654561%{transform:translateX(0)}54.647466%,100%{transform:translateX(639.000px)}}
+ .focus7{animation:focus7 17.124300s step-end infinite}
+ @keyframes focus7{0%{opacity:0}49.654561%{opacity:1}54.904434%{opacity:0}}
+ .print8{animation:print8 17.124300s steps(75,end) infinite}
+ @keyframes print8{0%,54.904434%{transform:translateX(0)}59.897339%,100%{transform:translateX(639.000px)}}
+ .focus8{animation:focus8 17.124300s step-end infinite}
+ @keyframes focus8{0%{opacity:0}54.904434%{opacity:1}60.154307%{opacity:0}}
+ .print9{animation:print9 17.124300s steps(75,end) infinite}
+ @keyframes print9{0%,60.154307%{transform:translateX(0)}65.147212%,100%{transform:translateX(639.000px)}}
+ .focus9{animation:focus9 17.124300s step-end infinite}
+ @keyframes focus9{0%{opacity:0}60.154307%{opacity:1}65.40411%{opacity:0}}
+ .print10{animation:print10 17.124300s steps(75,end) infinite}
+ @keyframes print10{0%,65.40411%{transform:translateX(0)}70.397015%,100%{transform:translateX(639.000px)}}
+ .focus10{animation:focus10 17.124300s step-end infinite}
+ @keyframes focus10{0%{opacity:0}65.40411%{opacity:1}70.653983%{opacity:0}}
+ .print11{animation:print11 17.124300s steps(74,end) infinite}
+ @keyframes print11{0%,70.653983%{transform:translateX(0)}75.580316%,100%{transform:translateX(630.480px)}}
+ .focus11{animation:focus11 17.124300s step-end infinite}
+ @keyframes focus11{0%{opacity:0}70.653983%{opacity:1}75.837284%{opacity:0}}
+ .initial{animation:initialCursor 17.124300s step-end infinite}
+ @keyframes initialCursor{0%{opacity:1}2.219092%{opacity:0}}
+ .return{animation:done 17.124300s step-end infinite}
+ @keyframes done{0%{opacity:0}76.421226%{opacity:1}}
  .blink{animation:blink 1s step-end infinite}
  @keyframes blink{50%{opacity:0}}
  }
