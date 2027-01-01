@@ -23,8 +23,8 @@
 BASED · the public internet<br>
 FOCUS · building in public</sub><br><br>
 <strong>1</strong> public repo<br>
-<strong>13</strong> contributions<br>
-<strong>11</strong> commits<br>
+<strong>14</strong> contributions<br>
+<strong>12</strong> commits<br>
 <strong>0</strong> followers<br><sub>Activity over the past year</sub>
 </td>
 </tr>
@@ -34,7 +34,7 @@ FOCUS · building in public</sub><br><br>
 
 ## In the current cut
 
-<p align="center"><img src="./assets/highlights.svg" width="702" alt="1 public repo · 0 stars · 13 contributions · 11 commits · 0 followers"></p>
+<p align="center"><img src="./assets/highlights.svg" width="702" alt="1 public repo · 0 stars · 14 contributions · 12 commits · 0 followers"></p>
 <p align="center"><sub>The ideas, experiments, and decisions moving the work forward.</sub></p>
 
 <p align="center">──────── ◇ ────────</p>
@@ -51,12 +51,12 @@ FOCUS · building in public</sub><br><br>
 No public projects to feature yet.
 
 <p align="center">──────── ◇ ────────</p>
-<p align="center"><sub>1 public repo · 0 stars · 13 contributions · 11 commits · 0 followers</sub></p>
+<p align="center"><sub>1 public repo · 0 stars · 14 contributions · 12 commits · 0 followers</sub></p>
 <p align="center">──────── ◇ ────────</p>
 
 ## Contribution trail
 
-<p align="center"><a href="https://team-2k21-327.github.io/team-2k21-327/#snake"><img src="./assets/snake.svg" width="702" alt="13 contributions · past year · Play Snake" title="Play Snake"></a></p>
+<p align="center"><a href="https://team-2k21-327.github.io/team-2k21-327/#snake"><img src="./assets/snake.svg" width="702" alt="14 contributions · past year · Play Snake" title="Play Snake"></a></p>
 
 ## Play the next move
 
