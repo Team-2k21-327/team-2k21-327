@@ -57,12 +57,31 @@ test('removing a year of activity leaves the next year intact',async()=>{
  const before=await generate()
  old=0
  const after=await generate()
- assert.match(after['assets/snake-2026.svg'],/2026 · 0 contributions · 0 commits/)
- assert.match(after['assets/snake-2027.svg'],/2027 · 6 contributions · 5 commits/)
- assert.equal(after['assets/snake-2027.svg'].match(/<title>2027-01-01/g).length,6)
+ assert.match(after['assets/snake-2026.svg'],/0 contributions in 2026 · 0 commits/)
+ assert.match(after['assets/snake-2027.svg'],/6 contributions in 2027 · 5 commits/)
+ assert.equal(after['assets/snake-2027.svg'].match(/<title>2027-01-01/g).length,1)
  assert.match(after['assets/snake-2028.svg'],/2028-02-29/)
- assert.equal(after['assets/snake.svg'],after['assets/snake-2028.svg'])
+ assert.match(after['assets/snake.svg'],/year-2028[^]*year-2027[^]*year-2026/)
  for(const year of [2027,2028])assert.equal(before['assets/snake-'+year+'.svg'],after['assets/snake-'+year+'.svg'])
- assert.match(after['README.md'],/### 2028[^]*### 2027[^]*### 2026/)
+ assert.equal(after['README.md'].match(/assets\/snake/g).length,1)
+ assert.match(after['README.md'],/assets\/snake\.svg/)
  assert.doesNotMatch(after['README.md'],/past year|undefined/)
+})
+
+test('one calendar, seven bites on January 1 and a fresh counter in December',async()=>{
+ const years=await collectYears(async(_,{from})=>{
+   const date=from.startsWith('2027')?'2027-01-01':'2026-12-31'
+   const n=date.startsWith('2027')?7:2
+   return {user:{contributionsCollection:{totalCommitContributions:n-1,
+     commitContributionsByRepository:[{contributions:{nodes:[{occurredAt:date+'T12:00:00Z',commitCount:n-1}],pageInfo:{hasNextPage:false}}}],
+     contributionCalendar:{weeks:[{contributionDays:[{date,contributionCount:n}]}]}
+   }}}
+ },'demo','2026-12-12',new Date('2027-01-01'))
+ const svg=render({login:'demo',followers:{totalCount:0},repos:[],pinnedItems:{nodes:[]},years},'demo','demo',template)['assets/snake.svg']
+ assert.match(svg,/2027-01-01 · 7 contributions · 6 commits/)
+ assert.match(svg,/2026-12-31 · 2 contributions · 1 commit/)
+ assert.equal(svg.match(/<title>202[67]-/g).length,2)
+ for(let i=0;i<=7;i++)assert.ok(svg.includes('Collected  '+i+' / 7<'))
+ assert.match(svg,/Collected  7 \/ 7[^]*Collected  0 \/ 2/)
+ assert.match(svg,/x="63" y="148" width="10" height="10" rx="2" fill="#39d353"/)
 })

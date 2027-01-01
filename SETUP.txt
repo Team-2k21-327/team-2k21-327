@@ -32,9 +32,10 @@ What updates
   to six positions with recently pushed projects, excluding the profile
   repository unless pinned.
 - The summary shows this calendar year's contributions and commits.
-  Each year from account creation has its own assets/snake-YYYY.svg. The
-  newest year appears first. Each contribution adds one square and one
-  segment. assets/snake.svg also shows the current year for existing links.
+  One calendar in assets/snake.svg cycles from newest to oldest, then repeats.
+  Each green square is a day. Each contribution counts once, including commits.
+  Per-day commit counts appear when GitHub provides complete matching data.
+  Each year also has an independent assets/snake-YYYY.svg archive.
   Years roll over at midnight in Karachi on the next scheduled refresh.
   GitHub determines attribution. Historical changes are reflected when GitHub
   updates its calendar. The profile does not back up or restore Git commits.
