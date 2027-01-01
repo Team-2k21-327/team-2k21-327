@@ -13,7 +13,7 @@ Dynamic GitHub profile for team-2k21-327
    You can also select Run workflow on the default branch. A successful
    run replaces the waiting messages and commits the new cards and README.
    Actions must be enabled and the bot must be allowed to push to that branch.
-   The built-in token is used. No password, PAT or API key is required.
+   The built-in token is used. Public-only mode needs no personal token.
 4. To host both games, open Settings > Pages > Deploy from a branch,
    select the default branch and /docs, then Save. Skip if already configured.
    GitHub Pages publishes the game page publicly. Check both links after deploy.
@@ -27,7 +27,7 @@ What updates
   Scheduled workflows may be disabled after 60 days of repository inactivity.
   Re-enable the workflow in Actions if that happens.
 - GitHub provides the display name, avatar, bio, location and follower count.
-  The project and star totals cover public repositories you own, including forks.
+  Project totals include accessible owned repositories. Stars cover public repositories only.
   The featured section shows public pinned repositories first and fills up
   to six positions with recently pushed projects, excluding the profile
   repository unless pinned.
@@ -36,7 +36,7 @@ What updates
   Each green day disappears in one bite. The score and tail increase by the
   full daily count. Commits are included, never counted twice.
   Keep Private contributions checked in GitHub profile > Contribution settings
-  to include anonymized private activity. No private repository data is fetched.
+  to include anonymized private activity. Only aggregated metrics are published.
   Private activity is included in contributions without guessing its type.
   Published calendars and their Git history are public.
   Per-day commit counts appear when GitHub provides complete matching data.
@@ -46,7 +46,7 @@ What updates
   updates its calendar. The profile does not back up or restore Git commits.
   Click any Snake or chess preview to play on Pages.
 - Language percentages use GitHub Linguist bytes across all your original
-  public repositories. Forks are excluded from language totals. The supplied
+  accessible repositories. Forks are excluded from language totals. The supplied
   profile scripts, cards and game page are marked generated in .gitattributes
   to avoid skewing the chart. Libraries and frameworks are not separate
   languages. Private repository code is never queried for the chart.
@@ -55,3 +55,19 @@ What updates
   The layout and TEAM wordmark retain the supplied GitSkins design.
 - On API failure the workflow stops before publishing. Review the failed
   Actions step and rerun. The generator only commits changed files.
+
+Optional private metrics
+
+Under Settings > Secrets and variables > Actions, add a repository secret
+named PROFILE_STATS_TOKEN. Use a fine-grained read-only token for the
+profile owner, covering all owned repositories for automatic discovery.
+Start with Metadata read. No write permissions are needed. Do not put
+the token in a file, chat message, workflow input or commit.
+Run Refresh profile after adding or renewing the secret. The normal GitHub
+Actions token still publishes the files. A missing secret uses public stats.
+If GitHub reports restricted activity with a token set, the job stops
+rather than silently publishing a partial commit count.
+Private projects are never listed or linked. Only combined counts and
+language percentages are rendered. As with any public aggregate, someone
+could infer a private language from the totals, especially with few projects.
+Only allow trusted maintainers to edit workflows or scripts in this repository.

@@ -97,3 +97,23 @@ test('seven anonymized contributions included once across three active days',asy
  assert.deepEqual(svg.match(/Collected  [0-9]+ \/ 15/g),[0,1,4,15].map(n=>'Collected  '+n+' / 15'))
  assert.equal(svg.match(/<animateMotion /g).length,18)
 })
+
+import {privateStats} from './private-stats.mjs'
+test('private metadata is reduced to counts and language bytes before rendering',async()=>{
+ const privateProject={...project('hidden-fixture','Rust',75),id:'secret-id',isPrivate:true,code:'hidden-code'}
+ privateProject.languages.pageInfo={hasNextPage:false}
+ const mock=async(q,{cursor})=>{
+   assert.doesNotMatch(q,/nameWithOwner|description|url|object\(|history\(/)
+   return {viewer:{login:'demo',repositories:{nodes:[cursor?{...privateProject,isFork:true}:privateProject],
+     pageInfo:{hasNextPage:!cursor,endCursor:'next'}}}}
+ }
+ const metrics=await privateStats(mock,'demo')
+ assert.deepEqual(metrics,{count:2,bytes:new Map([['Rust',75]])})
+ await assert.rejects(()=>privateStats(mock,'other'),/Wrong token owner/)
+ const user={login:'demo',privateStats:metrics,repos:[project('open','Go',25)],pinnedItems:{nodes:[privateProject]},followers:{totalCount:0},years:[{year:2026,totalCommitContributions:12,contributionCalendar:{totalContributions:15,weeks:[{contributionDays:[{date:'2026-12-31',contributionCount:15,commits:12}]}]}}]}
+ const files=render(user,'demo','demo',template)
+ assert.match(files['README.md'],/3 repositories · 3 stars · 15 contributions · 12 commits/)
+ assert.match(files['README.md'],/Rust 75% · Go 25%/)
+ assert.match(files['assets/snake.svg'],/15 contributions in 2026 · 12 commits/)
+ assert.doesNotMatch(Object.values(files).join(' '),/hidden-fixture|secret-id|hidden-code/)
+})

@@ -24,7 +24,7 @@ ${content}
 function stack(rows,pending){
  const h=Math.max(229,124+rows.length*27)
  let body=panel(22,21,658,h-43)+text(38,50,'Language Stack',21,800)+text(38,70,'Share of detected code by bytes',11,600,mint)+text(555,51,'> stack.scan',11,700,mint)
- if(!rows.length)body+=text(39,126,pending?'Waiting for the first GitHub Actions refresh':'No languages detected in original public repositories yet.',13)
+ if(!rows.length)body+=text(39,126,pending?'Waiting for the first GitHub Actions refresh':'No languages detected in original repositories yet.',13)
  rows.forEach(([name,pct],i)=>{
    const y=94+27*i,color=['#45d1be','#c0f5ed',mint,'#6ebafa','#97d6fb'][i%5]
    body+=rect(40,y-7,8,8,4,color)+text(58,y,short(name,27),11,700)+text(270,y,pct,11,700,color,'text-anchor="end"')+rect(284,y-10,365,8,4,'#28484c')+rect(284,y-10,Math.max(1,3.65*parseFloat(pct.replace('<',''))).toFixed(2),8,4,color)
@@ -38,7 +38,7 @@ export function render(u,owner,repo,template){
  const years=u?.years||[]
  const current=years[0]
  const cal=current?.contributionCalendar
- const totals=new Map()
+ const totals=new Map(u?.privateStats?.bytes)
  for(const r of repos)if(!r.isFork)for(const e of r.languages.edges){
    if(e.size>0)totals.set(e.node.name,(totals.get(e.node.name)||0)+e.size)
  }
@@ -48,7 +48,7 @@ export function render(u,owner,repo,template){
    return [lang,pct<.1?'<0.1%':Number(pct.toFixed(1))+'%']
  })
  const pending='Waiting for GitHub Actions'
- const stats=u?[count(repos.length,'public repo'),count(repos.reduce((n,r)=>n+r.stargazerCount,0),'star'),count(cal.totalContributions,'contribution'),count(current.totalCommitContributions,current.restricted?'public commit':'commit'),count(u.followers.totalCount,'follower')]:[]
+ const stats=u?[u.privateStats?count(repos.length+u.privateStats.count,'repository','repositories'):count(repos.length,'public repo'),count(repos.reduce((n,r)=>n+r.stargazerCount,0),'star'),count(cal.totalContributions,'contribution'),count(current.totalCommitContributions,current.restricted?'public commit':'commit'),count(u.followers.totalCount,'follower')]:[]
  const summary=current?current.year+' · '+stats.join(' · '):pending
  const featured=new Map()
  for(const r of [...(u?.pinnedItems.nodes||[]),...repos.filter(r=>r.name.toLowerCase()!==repo.toLowerCase()).sort((a,b)=>String(b.pushedAt||'').localeCompare(a.pushedAt||''))]){
@@ -69,7 +69,7 @@ export function render(u,owner,repo,template){
  let highlights=text(24,36,'H I G H L I G H T S',10,800,mint)
  ;[stats[3]||'Commits',stats[0]||'Public repositories',stats[1]||'Stars'].forEach((t,i)=>{
    const x=22+i*223
-   highlights+=panel(x,49,210,79)+rect(x,67,4,42,2,['#46d5be','#2cd4e6','#619deb'][i])+text(x+17,80,t,13,800)+text(x+17,103,u?['Commits in '+current.year,'A body of work in motion','Across public repositories'][i]:'Awaiting first refresh',10,500,mint)
+   highlights+=panel(x,49,210,79)+rect(x,67,4,42,2,['#46d5be','#2cd4e6','#619deb'][i])+text(x+17,80,t,13,800)+text(x+17,103,u?['Commits in '+current.year,u.privateStats?'Public and private':'Public repositories','Across public repositories'][i]:'Awaiting first refresh',10,500,mint)
  })
  return {'README.md':readme,'assets/header.svg':card(196,name,hero),'assets/contact.svg':card(102,login,panel(21,18,660,66)+rect(161,32,380,38,19,'#071e21','#4fcdb7')+text(351,56,'GitHub   @'+login,12,700,'#d1faf4','text-anchor="middle"')),'assets/highlights.svg':card(147,summary,highlights),'assets/stack.svg':stack(rows,!u),...annualFiles,'assets/snake.svg':calendar(years)}
 }
