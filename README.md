@@ -22,9 +22,9 @@
 <sub>ROLE · Product-minded developer<br>
 BASED · the public internet<br>
 FOCUS · building in public</sub><br><br>
-<strong>1</strong> public repo<br>
-<strong>10</strong> contributions<br>
-<strong>10</strong> commits<br>
+<strong>2</strong> public repos<br>
+<strong>15</strong> contributions<br>
+<strong>14</strong> commits<br>
 <strong>0</strong> followers<br><sub>Activity in 2027</sub>
 </td>
 </tr>
@@ -34,29 +34,29 @@ FOCUS · building in public</sub><br><br>
 
 ## In the current cut
 
-<p align="center"><img src="./assets/highlights.svg" width="702" alt="2027 · 1 public repo · 0 stars · 10 contributions · 10 commits · 0 followers"></p>
+<p align="center"><img src="./assets/highlights.svg" width="702" alt="2027 · 2 public repos · 0 stars · 15 contributions · 14 commits · 0 followers"></p>
 <p align="center"><sub>The ideas, experiments, and decisions moving the work forward.</sub></p>
 
 <p align="center">──────── ◇ ────────</p>
 
 ## Production palette
 
-<p align="center"><img src="./assets/stack.svg" width="702" alt="Language Stack"></p>
+<p align="center"><img src="./assets/stack.svg" width="702" alt="JavaScript 58.1% · CSS 37.4% · HTML 4.5%"></p>
 <p align="center"><sub>Open source · tools chosen for the work, not the trend</sub></p>
 
 <p align="center">──────── ◇ ────────</p>
 
 ## Featured reel
 
-No public projects to feature yet.
+<p><a href="https://github.com/Team-2k21-327/hamza-portfolio"><strong>Team-2k21-327/hamza-portfolio</strong></a> · JavaScript · 0 stars</p>
 
 <p align="center">──────── ◇ ────────</p>
-<p align="center"><sub>2027 · 1 public repo · 0 stars · 10 contributions · 10 commits · 0 followers</sub></p>
+<p align="center"><sub>2027 · 2 public repos · 0 stars · 15 contributions · 14 commits · 0 followers</sub></p>
 <p align="center">──────── ◇ ────────</p>
 
 ## Contributions by year
 
-<p align="center"><a href="https://team-2k21-327.github.io/team-2k21-327/#snake"><img src="./assets/snake.svg" width="912" alt="2027 · 10 contributions · 10 commits / 2026 · 15 contributions · 6 public commits" title="Play Snake"></a></p>
+<p align="center"><a href="https://team-2k21-327.github.io/team-2k21-327/#snake"><img src="./assets/snake.svg" width="912" alt="2027 · 15 contributions · 14 commits / 2026 · 15 contributions · 6 public commits" title="Play Snake"></a></p>
 
 ## Play the next move
 
