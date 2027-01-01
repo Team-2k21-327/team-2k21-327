@@ -31,23 +31,75 @@ function stack(rows,pending){
  return card(h,'Language Stack',body)
 }
 function trail(calendar,label){
- const weeks=calendar?.weeks||[],dx=604/Math.max(53,weeks.length)
- let body=panel(22,21,658,172)+text(37,49,'S N A K E   T R A I L',10,800,mint)+text(37,68,label,14,800)+text(643,59,calendar?'YEAR':'SYNC',9,700,mint)
- const days=weeks.flatMap(w=>w.contributionDays),max=Math.max(1,...days.map(d=>d.contributionCount))
- const trail=[]
- for(let i=0;i<Math.max(53,weeks.length);i++){
-   const col=weeks[i]?.contributionDays||[]
-   for(let j=0;j<7;j++){
-     const d=col.find(d=>d.weekday===j),n=d?.contributionCount||0,x=37+i*dx,y=86+j*11.5
-     const shade=n?Math.ceil(4*Math.sqrt(n/max)):0
-     body+='<g>'+(d?'<title>'+esc(d.date+' · '+count(n,'contribution'))+'</title>':'')+rect(x.toFixed(2),y,dx-2,9,2,['#16373a','#175b54','#208776','#38b39d','#55ddc6'][shade])+'</g>'
-     if(n)trail.push([x+4.5,y+4.5])
+ const weeks=calendar?.weeks||[],cols=Math.max(53,weeks.length),pitch=604/cols
+ const weeksWithDays=weeks.map(w=>new Map(w.contributionDays.map(d=>[d.weekday,d])))
+ const food=[],points=[]
+ let grid='',distance=0,total=0
+ // Cross each week once, alternating direction so the snake never doubles back.
+ function visit(i,j){
+   const x=+(42+i*pitch).toFixed(3),y=+(88+j*pitch).toFixed(3)
+   const prev=points.at(-1)
+   if(prev)distance+=Math.hypot(x-prev.x,y-prev.y)
+   points.push({x,y})
+   const d=weeksWithDays[i]?.get(j)
+   if(d?.contributionCount>0){
+     total+=d.contributionCount
+     food.push({x,y,d,distance,total})
    }
  }
- if(trail.length){
-   const pts=[[41,125],...trail,[636,125],...trail.slice().reverse(),[41,125]]
-   const path='M'+pts.map(([x,y])=>x.toFixed(1)+' '+y).join(' L')
-   for(let k=4;k>=0;k--)body+='<g>'+(k?rect(-4,-4,8,8,2,['','#48cabc','#32a499','#238176','#20625f'][k]):rect(-6,-6,12,12,4,'#9affed')+rect(-3,-3,2,2,1,'#113331')+rect(1,-3,2,2,1,'#113331'))+`<animateMotion path="${path}" dur="${Math.max(16,trail.length*.6)}s" begin="-${1-k*.09}s" repeatCount="indefinite"/></g>`
+ const max=Math.max(1,...weeks.flatMap(w=>w.contributionDays.map(d=>d.contributionCount)))
+ visit(-1,3)
+ let row=3,down=true
+ for(let i=0;i<cols;i++){
+   const active=[]
+   for(let j=0;j<7;j++){
+     const day=weeksWithDays[i]?.get(j)
+     grid+=rect((37.5+i*pitch).toFixed(2),(83.5+j*pitch).toFixed(2),9,9,2,day?'#16373a':'#102d31')
+     if(day?.contributionCount)active.push(j)
+   }
+   if(active.length){
+     if(!down)active.reverse()
+     for(const j of active)visit(i,j)
+     row=active.at(-1)
+     down=!down
+   }else visit(i,row)
+ }
+ // Run along the lower edge after the last bite so the full tail stays visible.
+ visit(cols,row);visit(cols,8);visit(-1,8)
+ const seconds=Math.max(14,distance/123),speed=distance/seconds
+ const time=n=>+(n/distance).toFixed(6)
+ const loop=' dur="'+seconds.toFixed(3)+'s" repeatCount="indefinite"'
+ const opacity=(values,times)=>'<animate attributeName="opacity" calcMode="discrete" values="'+values+'" keyTimes="'+times+'"'+loop+'/>'
+ let body=panel(22,21,658,172)+text(37,47,'S N A K E   T R A I L',10,800,mint)+text(37,67,label,14,800)+grid
+ if(!total)return card(215,label,body)
+ body+='<defs><path id="route" d="M'+points.map(p=>p.x+' '+p.y).join(' L')+'"/></defs>'
+ const end='text-anchor="end"'
+ body+=text(655,47,'C O L L E C T E D',9,700,mint,end)
+ function score(value,start,stop){
+   const anim=start?opacity('0;1;0;0','0;'+start+';'+stop+';1'):opacity('1;0;0','0;'+stop+';1')
+   return '<g opacity="'+(start?0:1)+'">'+text(655,67,num(value)+' / '+num(total),14,800,'#aff9e7',end)+anim+'</g>'
+ }
+ body+=score(0,0,time(food[0].distance))
+ const growth=[]
+ // One extra segment per contribution, scaled for very busy calendars.
+ const capacity=Math.min(48,total)
+ for(const [i,f] of food.entries()){
+   const {x,y,d}=f,hit=time(f.distance),n=d.contributionCount
+   const shade=Math.ceil(4*Math.sqrt(n/max))
+   body+='<g><title>'+esc(d.date+' · '+count(n,'contribution'))+'</title>'+
+     rect(x-4.5,y-4.5,9,9,2,['','#24957f','#34b79c','#51d9c2','#89fbe4'][shade])+
+     opacity('1;0;0','0;'+hit+';1')+'</g>'
+   body+=score(f.total,hit,food[i+1]?time(food[i+1].distance):.999999)
+   while(growth.length<Math.round(capacity*f.total/total))growth.push(f.distance)
+ }
+ const segmentCount=3+growth.length
+ for(let k=segmentCount-1;k>=0;k--){
+   const lag=k*10
+   const appear=Math.max(lag,k<3?0:growth[k-3])
+   const shape=k?rect(-4.5,-4.5,9,9,2.5,'#39d5b5'):rect(-6,-6,12,12,4,'#b0fff0')+rect(-3,-3,2,2,1,'#113331')+rect(1,-3,2,2,1,'#113331')
+   const show=appear?opacity('0;1;0;0','0;'+time(appear)+';0.992;1'):opacity('1;0;0','0;0.992;1')
+   body+='<g opacity="0">'+show+'<g opacity="'+(1-.68*k/segmentCount).toFixed(2)+'">'+shape+
+      '<animateMotion begin="'+(lag/speed).toFixed(4)+'s"'+loop+'><mpath xlink:href="#route"/></animateMotion></g></g>'
  }
  return card(215,label,body)
 }
@@ -73,7 +125,7 @@ export function render(u,owner,repo,template){
    if(r&&!r.isPrivate&&!featured.has(r.nameWithOwner))featured.set(r.nameWithOwner,r)
  }
  const links=[...featured.values()].slice(0,6).map(r=>`<p><a href="${esc(r.url)}"><strong>${esc(r.nameWithOwner)}</strong></a> · ${esc(r.primaryLanguage?.name||'Repository')} · ${count(r.stargazerCount,'star')}</p>`).join('\n')
- const label=u?stats[2]+', one continuous run':pending
+ const label=u?stats[2]+' · past year':pending
  const fields={login,name,location,bio,upper:login.toUpperCase(),pages:login.toLowerCase()+'.github.io'+(repo.toLowerCase()===login.toLowerCase()+'.github.io'?'':'/'+repo),summary,highlights:summary,stack:rows.map(r=>r.join(' ')).join(' · ')||'Language Stack',snake:label+' · Play Snake'}
  const html={featured:links||(u?'No public projects to feature yet.':pending),stats:stats.length?[0,2,3,4].map(i=>stats[i].replace(/^([\d,]+)/,'<strong>$1</strong>')).join('<br>\n')+'<br><sub>Activity over the past year</sub>':pending}
  const readme=template.replace(/\{\{(\w+)\}\}/g,(_,k)=>html[k]??esc(fields[k])).trimEnd()
